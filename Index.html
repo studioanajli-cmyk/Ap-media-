@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP Media - Premium Digital Marketing & Influencer Marketing Agency. We make your business profitable 101%.">
+    <title>AP Media | Digital & Influencer Marketing Agency</title>
+
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- INTEGRATED CSS -->
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #151515;
+            --text-main: #f4f4f4;
+            --text-muted: #a0a0a0;
+            --gold: #d4af37;
+            --gold-hover: #b5952f;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .logo { font-family: 'Poppins', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .gold-text { color: var(--gold); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 100px 0; }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader {
+            width: 50px; height: 50px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Typography & Buttons */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .btn-primary, .btn-secondary {
+            display: inline-flex; justify-content: center; align-items: center;
+            padding: 12px 28px; border-radius: 30px;
+            font-weight: 600; font-family: 'Poppins', sans-serif;
+            transition: var(--transition); cursor: pointer; border: none; text-align: center;
+        }
+        .btn-primary { background: linear-gradient(45deg, var(--gold), #f9e596); color: var(--bg-dark); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+        .btn-secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+        .btn-secondary:hover { background: var(--gold); color: var(--bg-dark); }
+
+        /* Navigation */
+        #navbar {
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 3000;
+            transition: var(--transition); padding: 20px 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: #fff; position: relative; z-index: 3001; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links li a { font-size: 0.95rem; font-weight: 500; transition: var(--transition); }
+        .nav-links li a:hover { color: var(--gold); }
+        .hamburger { display: none; font-size: 1.8rem; cursor: pointer; color: var(--gold); position: relative; z-index: 3001; padding: 5px; }
+
+        /* Hero Section - CENTER ALIGNED PERFECTLY */
+        .hero {
+            min-height: 100vh;
+            height: auto;
+            display: flex; align-items: center; justify-content: center; /* CENTER CONTENT */
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+            padding: 120px 0 80px 0;
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 100%); }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; text-align: center; width: 90%; }
+        .hero-content h1 { font-size: 4rem; line-height: 1.2; margin-bottom: 20px; }
+        .hero-content p.hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin: 0 auto 20px auto; max-width: 650px; }
+        .quote-line { font-size: 1.5rem; margin-bottom: 35px; font-style: italic; color: #fff; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; align-items: center; } /* CENTER BUTTONS */
+
+        /* Grids & Cards */
+        .stats-grid, .services-grid, .influencers-grid, .cities-grid { display: grid; gap: 30px; }
+        .stats-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: -50px; position: relative; z-index: 10;}
+        .stat-card { text-align: center; padding: 30px 20px; transition: var(--transition); }
+        .stat-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .stat-card i { font-size: 2rem; margin-bottom: 15px; }
+        .stat-card h3 { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; }
+
+        .services-section { background-color: var(--bg-light); }
+        .services-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .service-card { padding: 40px 30px; transition: var(--transition); }
+        .service-card:hover { transform: translateY(-5px); background: rgba(212, 175, 55, 0.05); }
+        .service-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.3rem; }
+        .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Contact Form */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 50px; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%; padding: 15px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff;
+            font-family: inherit; transition: var(--transition);
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+        /* Footer */
+        footer { background: #050505; padding: 60px 0 20px; border-top: 1px solid var(--glass-border); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .social-icons a {
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 40px; height: 40px; border-radius: 50%; background: var(--glass-bg);
+            border: 1px solid var(--glass-border); margin-right: 10px; transition: var(--transition);
+        }
+        .social-icons a:hover { background: var(--gold); color: var(--bg-dark); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed; bottom: 30px; left: 30px; background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; transition: var(--transition);
+        }
+        .floating-whatsapp:hover { transform: scale(1.1); }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3rem; }
+            .contact-wrapper { grid-template-columns: 1fr; padding: 30px; }
+        }
+        @media (max-width: 768px) {
+            .cta-btn { display: none; }
+            .hamburger { display: block; }
+            
+            /* Sliding Mobile Menu Overlay */
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 75%; height: 100vh;
+                background: #0a0a0a; display: flex; flex-direction: column;
+                justify-content: center; align-items: center;
+                transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                border-left: 1px solid var(--glass-border);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.8); z-index: 2999;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 15px 0; }
+            .nav-links li a { font-size: 1.3rem; font-weight: 600; display: block; padding: 10px 20px; }
+
+            .hero-content { padding: 0; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .quote-line { font-size: 1.2rem; }
+            .hero-buttons { flex-direction: column; width: 100%; align-items: center; }
+            .hero-buttons a { width: 100%; max-width: 300px; }
+            
+            .stats-grid { margin-top: 30px; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .floating-whatsapp { bottom: 20px; left: 20px; width: 50px; height: 50px; font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">AP <span>Media</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn-primary cta-btn">Get Free Consultation</a>
+            <div class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>We Grow Businesses Through <br><span class="gold-text">Digital & Influencer Marketing</span></h1>
+            <p class="hero-subtitle">Helping brands increase visibility, generate leads, and grow online with cinematic production and strategic campaigns.</p>
+            
+            <h3 class="quote-line">
+                "We make your business profitable <span class="gold-text">101%</span>"
+            </h3>
+            
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">Explore Services</a>
+                <a href="#contact" class="btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card glass" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-users gold-text"></i>
+                <h3 class="counter" data-target="1000">0</h3>
+                <p>Influencers Network</p>
+            </div>
+            <div class="stat-card glass" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-video gold-text"></i>
+                <h3 class="counter" data-target="50">0</h3>
+                <p>Creative Team</p>
+            </div>
+            <div class="stat-card glass" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-headset gold-text"></i>
+                <h3 class="counter" data-target="24">0</h3>
+                <p>Dedicated Support</p>
+            </div>
+            <div class="stat-card glass" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-city gold-text"></i>
+                <h3 class="counter" data-target="10">0</h3>
+                <p>Cities Served</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our <span class="gold-text">Story</span></h2>
+                <p>The vision, mission, and values driving AP Media forward.</p>
+            </div>
+            <div class="glass" style="padding: 40px; border-radius: 16px;" data-aos="fade-up" data-aos-delay="200">
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--gold);">Who We Are</h3>
+                <p style="margin-bottom: 25px;">AP Media, founded by <strong>Ajay Paal</strong> and managed by <strong>The Happy Lens Team</strong>, is a premium digital and influencer marketing agency dedicated to scaling brands in the modern digital ecosystem. We blend data-driven marketing strategies with high-end, cinematic visual production to create campaigns that don't just reach audiences—they resonate.</p>
+                
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--gold);">Our Mission</h3>
+                <p style="margin-bottom: 25px;">To empower businesses of all sizes with enterprise-level marketing, cutting-edge AI content creation, and authentic influencer partnerships.</p>
+                
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check gold-text"></i> We make your business profitable 101%.</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check gold-text"></i> In-house cinematic video production and drone crew.</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check gold-text"></i> Deep connections within the influencer and creative communities.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Premium <span class="gold-text">Services</span></h2>
+                <p>Comprehensive solutions tailored for explosive brand growth.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Digital Marketing</h3>
+                    <p>End-to-end digital strategies designed to maximize ROI, increase brand equity, and dominate your niche.</p>
+                </div>
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-hashtag"></i>
+                    <h3>Influencer Marketing</h3>
+                    <p>Leverage our network of 1000+ creators to build authentic brand trust and awareness.</p>
+                </div>
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-film"></i>
+                    <h3>Video Production</h3>
+                    <p>4K cinematic visuals, drone operations, and high-retention Reels creation for maximum engagement.</p>
+                </div>
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Performance Ads</h3>
+                    <p>Data-driven Google & Meta Ads campaigns engineered to minimize acquisition costs and maximize leads.</p>
+                </div>
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Content Creation</h3>
+                    <p>Next-generation visual and written content scaling utilizing advanced AI animation tools.</p>
+                </div>
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="600">
+                    <i class="fas fa-search"></i>
+                    <h3>SEO & GBP</h3>
+                    <p>Dominate local and global search rankings with specialized Google Business Profile optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="contact-wrapper glass" data-aos="fade-up">
+                <div class="contact-info">
+                    <h2>Ready to <span class="gold-text">Scale?</span></h2>
+                    <p>Get your free consultation today.</p>
+                    <div class="info-items" style="margin-top: 30px;">
+                        <p style="margin-bottom: 15px;"><i class="fas fa-user gold-text" style="width: 25px;"></i> Founder: Ajay Paal</p>
+                        <p style="margin-bottom: 15px;"><i class="fab fa-whatsapp gold-text" style="width: 25px;"></i> +91 8178684879</p>
+                        <p style="margin-bottom: 15px;"><i class="fas fa-envelope gold-text" style="width: 25px;"></i> ajaypalvlogger@gmail.com</p>
+                        <p style="margin-bottom: 15px;"><i class="fas fa-clock gold-text" style="width: 25px;"></i> Mon-Fri: 9:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent!');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <select required>
+                        <option value="" disabled selected>Select Service Needed</option>
+                        <option value="digital">Digital Marketing</option>
+                        <option value="video">Video Production</option>
+                        <option value="influencer">Influencer Campaign</option>
+                    </select>
+                    <textarea placeholder="Tell us about your project" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>AP <span class="gold-text">Media</span></h2>
+                <p>Elevating brands through premium digital strategies and visual excellence.</p>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gold); font-style: italic;">"We make your business profitable 101%"</p>
+            </div>
+            <div class="footer-links">
+                <h3 style="margin-bottom: 20px;">Contact Info</h3>
+                <ul style="color: var(--text-muted); font-size: 0.95rem;">
+                    <li style="margin-bottom: 10px;">Owner: Ajay Paal</li>
+                    <li style="margin-bottom: 10px;">Email: ajaypalvlogger@gmail.com</li>
+                    <li style="margin-bottom: 10px;">Phone: +91 8178684879</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3 style="margin-bottom: 20px;">Follow Us</h3>
+                <div class="social-icons">
+                    <!-- Instagram Link Updated Here -->
+                    <a href="https://www.instagram.com/ajaypalyoutuber" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AP Media. All Rights Reserved. | Managed by <strong>The Happy Lens Team</strong></p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918178684879" class="floating-whatsapp" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- INTEGRATED JAVASCRIPT -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initialize AOS Animation
+            AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-in-out-cubic' });
+
+            // 2. Remove Preloader
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            });
+
+            // 3. Fully Functional Mobile Menu JS
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            const icon = hamburgerBtn.querySelector('i');
+            const navItems = document.querySelectorAll('#navLinks li a');
+
+            function toggleMenu() {
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    icon.className = 'fas fa-times';
+                } else {
+                    icon.className = 'fas fa-bars';
+                }
+            }
+
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMenu();
+            });
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                    toggleMenu();
+                }
+            });
+
+            // 4. Counter Animation logic
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target + "+";
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => { counterObserver.observe(counter); });
+        });
+    </script>
+</body>
+</html>
